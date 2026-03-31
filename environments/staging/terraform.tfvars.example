@@ -1,0 +1,7 @@
+ami_id           = "ami-REPLACE_WITH_ACTUAL"              # Amazon Linux 2023, ap-south-1 — find at https://aws.amazon.com/amazon-linux-ami/
+key_name         = "nuvi-staging-keypair"                 # Must exist in AWS console (EC2 > Key Pairs)
+db_username      = "nuvi_admin"
+db_password      = "REPLACE_WITH_STRONG_PASSWORD"         # Min 8 chars, mix of letters/numbers/symbols
+s3_bucket_name   = "nuvi-staging-assets-REPLACE_WITH_ACCOUNT_ID"  # REPLACE_WITH_ACCOUNT_ID = your 12-digit AWS account ID
+redis_auth_token = "REPLACE_WITH_16_CHAR_MIN_TOKEN"       # Min 16 characters, alphanumeric + symbols
+ses_from_email   = "noreply@yourdomain.com"               # REPLACE with your actual sender address

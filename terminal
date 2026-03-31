@@ -1,0 +1,32 @@
+Things to replace with real values:
+
+  ┌──────────────────────────────────────────────────────┬────────────────────────────┬─────────────────────────────────────────────────┐   
+  │                         File                         │        Placeholder         │                   What to put                   │   
+  ├──────────────────────────────────────────────────────┼────────────────────────────┼─────────────────────────────────────────────────┤   
+  │ environments/*/backend.tf                            │ REPLACE_WITH_ACCOUNT_ID    │ Your 12-digit AWS account ID                    │   
+  ├──────────────────────────────────────────────────────┼────────────────────────────┼─────────────────────────────────────────────────┤   
+  │ environments/*/terraform.tfvars.example → copy to    │ ami-REPLACE_WITH_ACTUAL    │ Amazon Linux 2023 AMI for ap-south-1 (e.g.      │   
+  │ terraform.tfvars                                     │                            │ ami-0f1fb4c3d3d4c2b5a)                          │   
+  ├──────────────────────────────────────────────────────┼────────────────────────────┼─────────────────────────────────────────────────┤   
+  │ environments/*/terraform.tfvars                      │ db_password,               │ Strong secrets (redis token must be ≥16 chars)  │   
+  │                                                      │ redis_auth_token           │                                                 │   
+  ├──────────────────────────────────────────────────────┼────────────────────────────┼─────────────────────────────────────────────────┤   
+  │ environments/*/terraform.tfvars                      │ s3_bucket_name             │ Globally unique name, e.g.                      │   
+  │                                                      │                            │ nuvi-dev-assets-123456789012                    │   
+  ├──────────────────────────────────────────────────────┼────────────────────────────┼─────────────────────────────────────────────────┤   
+  │ environments/*/terraform.tfvars                      │ ses_from_email             │ Your verified domain email                      │   
+  ├──────────────────────────────────────────────────────┼────────────────────────────┼─────────────────────────────────────────────────┤   
+  │ environments/*/terraform.tfvars                      │ key_name                   │ EC2 key pair you create in AWS Console          │   
+  └──────────────────────────────────────────────────────┴────────────────────────────┴─────────────────────────────────────────────────┘   
+
+  Before first terraform init you also need to:
+  1. Manually create the S3 state bucket and DynamoDB lock table (they can't bootstrap themselves)
+  2. Uncomment / fill in backend.tf in each environment
+
+  Workflow:
+  cd environments/dev
+  cp terraform.tfvars.example terraform.tfvars
+  # fill in terraform.tfvars
+  terraform init
+  terraform plan
+  terraform apply

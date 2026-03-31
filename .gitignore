@@ -1,0 +1,30 @@
+# Terraform state files — never commit these
+*.tfstate
+*.tfstate.backup
+
+# Terraform working directory
+.terraform/
+
+# Variable files may contain secrets — use *.tfvars.example for safe examples
+*.tfvars
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Override files (local developer overrides)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Environment / secrets
+.env
+.env.*
+
+# CLI config (optional but common)
+.terraformrc
+terraform.rc
+
+# NOTE: .terraform.lock.hcl IS committed intentionally (provider version lock)
+# Do NOT add .terraform.lock.hcl here
